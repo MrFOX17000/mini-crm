@@ -1,0 +1,106 @@
+#sort_by {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #ffffff;
+  color: #1f2937; /* gris foncé */
+  border: 1px solid #d1d5db; /* gris clair */
+  padding: 8px 10px; /* base; la flèche a son propre espace via pr-10 en classe */
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.2;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+
+#sort_by option {
+  color: #111827;
+  background-color: #ffffff;
+}
+
+#sort_by,
+#sort_by option {
+  font-family: inherit;
+}
+
+#sort_by:focus {
+  outline: 2px solid rgba(59, 130, 246, 0.4);
+  outline-offset: 2px;
+}
+
+/* Masquer la flèche native sur IE/Edge legacy */
+select::-ms-expand {
+  display: none;
+}
+
+/* Légère variation au survol */
+#sort_by:hover {
+  border-color: #9ca3af; /* gris moyen */
+}
+
+/* ========== Thème Choices.js (select sympa) ========== */
+.choices {
+  min-width: 220px;
+  display: inline-flex; /* aide l'alignement dans un parent flex */
+  align-items: center; /* centre verticalement */
+  margin: auto;
+}
+
+.choices__inner {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db; /* gray-300 */
+  border-radius: 0.5rem; /* 8px */
+  padding: 6px 12px;
+  min-height: 2.5rem; /* ~ h-10 */
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  margin: auto;
+}
+
+/* Place le composant Choices au centre vertical de la ligne du formulaire */
+select#sort_by + .choices {
+  align-self: center;
+}
+
+.choices.is-focused .choices__inner,
+.choices.is-open .choices__inner {
+  border-color: #60a5fa; /* blue-400 */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.choices__list--single .choices__item {
+  color: #1f2937; /* gray-800 */
+  font-size: 14px;
+}
+
+.choices[data-type*="select-one"]::after {
+  border-color: #6b7280 transparent transparent transparent; /* caret gris */
+  right: 12px;
+}
+
+.choices[data-type*="select-one"].is-open::after {
+  border-color: transparent transparent #6b7280 transparent;
+}
+
+.choices__list--dropdown,
+.choices__list[aria-expanded] {
+  border-color: #d1d5db;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.choices__list--dropdown .choices__item--selectable {
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.choices__list--dropdown .choices__item--selectable.is-highlighted {
+  background-color: #eff6ff; /* blue-50 */
+  color: #1e3a8a; /* blue-900 */
+}
+
+.choices__placeholder {
+  color: #6b7280; /* gray-500 */
+}
